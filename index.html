@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mario Gutiérrez Morano — Math Engineer & AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F5F3EE;
+    --surface: #FFFFFF;
+    --surface2: #EDEAE3;
+    --ink: #1A1916;
+    --ink2: #4A4840;
+    --ink3: #8A8680;
+    --accent: #1A1916;
+    --accent-warm: #C8481A;
+    --accent-warm-light: #F7EBE4;
+    --accent-teal: #0F6E56;
+    --accent-teal-light: #E1F5EE;
+    --accent-blue: #185FA5;
+    --accent-blue-light: #E6F1FB;
+    --border: rgba(26,25,22,0.10);
+    --border-strong: rgba(26,25,22,0.20);
+    --radius: 4px;
+    --radius-lg: 12px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── NAV ─────────────────────────────────────── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 3rem;
+    height: 56px;
+    background: rgba(245,243,238,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .nav-brand {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    color: var(--ink2);
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: color 0.15s;
+  }
+
+  .nav-links a:hover { color: var(--ink); }
+
+  .nav-cta {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--surface) !important;
+    background: var(--ink);
+    padding: 7px 18px;
+    border-radius: var(--radius);
+    text-decoration: none;
+    transition: opacity 0.15s;
+  }
+
+  .nav-cta:hover { opacity: 0.8; }
+
+  /* ─── HERO ────────────────────────────────────── */
+  .hero {
+    padding: 140px 3rem 80px;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-warm);
+    border: 0.5px solid var(--accent-warm);
+    padding: 4px 12px;
+    border-radius: var(--radius);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(42px, 5vw, 68px);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 1.25rem;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent-warm);
+  }
+
+  .hero-subtitle {
+    font-size: 16px;
+    color: var(--ink2);
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    max-width: 420px;
+  }
+
+  .hero-links {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--surface);
+    background: var(--ink);
+    padding: 11px 24px;
+    border-radius: var(--radius);
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: opacity 0.15s;
+  }
+
+  .btn-primary:hover { opacity: 0.8; }
+
+  .btn-outline {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    background: transparent;
+    border: 0.5px solid var(--border-strong);
+    padding: 11px 24px;
+    border-radius: var(--radius);
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: background 0.15s;
+  }
+
+  .btn-outline:hover { background: var(--surface); }
+
+  /* Hero right — stats card */
+  .hero-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .hero-card-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink3);
+    margin-bottom: 0.4rem;
+  }
+
+  .hero-card-value {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 28px;
+    color: var(--ink);
+  }
+
+  .hero-card-value.warm { color: var(--accent-warm); }
+  .hero-card-value.teal { color: var(--accent-teal); }
+
+  .hero-card-desc {
+    font-size: 12px;
+    color: var(--ink3);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+
+  .stat-cell {
+    background: var(--bg);
+    border-radius: var(--radius);
+    padding: 1rem;
+  }
+
+  .divider-line {
+    height: 0.5px;
+    background: var(--border);
+  }
+
+  /* ─── SECTION BASE ────────────────────────────── */
+  section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 5rem 3rem;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--ink3);
+    letter-spacing: 0.08em;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 32px;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .section-line {
+    flex: 1;
+    height: 0.5px;
+    background: var(--border);
+  }
+
+  /* ─── ABOUT ───────────────────────────────────── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .about-text {
+    font-size: 16px;
+    color: var(--ink2);
+    line-height: 1.75;
+  }
+
+  .about-text strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .about-text p + p { margin-top: 1rem; }
+
+  .profile-facts {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .fact-row {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  .fact-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink3);
+    margin-bottom: 3px;
+  }
+
+  .fact-value {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  /* ─── EXPERIENCE ──────────────────────────────── */
+  .experience-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .exp-item {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2rem 2.5rem;
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 2rem;
+    transition: border-color 0.15s;
+  }
+
+  .exp-item:hover { border-color: var(--border-strong); }
+
+  .exp-item:first-child { border-radius: var(--radius-lg) var(--radius-lg) var(--radius) var(--radius); }
+  .exp-item:last-child { border-radius: var(--radius) var(--radius) var(--radius-lg) var(--radius-lg); }
+  .exp-item:only-child { border-radius: var(--radius-lg); }
+
+  .exp-meta { padding-top: 2px; }
+
+  .exp-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--ink3);
+    letter-spacing: 0.04em;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  .exp-company-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--accent-warm);
+    background: var(--accent-warm-light);
+    padding: 3px 10px;
+    border-radius: var(--radius);
+    letter-spacing: 0.02em;
+  }
+
+  .exp-role {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 19px;
+    color: var(--ink);
+    margin-bottom: 0.6rem;
+    letter-spacing: -0.01em;
+  }
+
+  .exp-desc {
+    font-size: 14px;
+    color: var(--ink2);
+    line-height: 1.65;
+    margin-bottom: 1rem;
+  }
+
+  .exp-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--ink2);
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    padding: 3px 10px;
+    border-radius: var(--radius);
+    letter-spacing: 0.02em;
+  }
+
+  /* ─── PROJECT ─────────────────────────────────── */
+  .project-card {
+    background: var(--ink);
+    color: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .project-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 0.75rem;
+  }
+
+  .project-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 28px;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: #fff;
+    margin-bottom: 1rem;
+  }
+
+  .project-title em {
+    font-style: normal;
+    color: #FF8A5C;
+  }
+
+  .project-desc {
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 1.5rem;
+  }
+
+  .project-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: rgba(255,255,255,0.55);
+    background: rgba(255,255,255,0.08);
+    border: 0.5px solid rgba(255,255,255,0.12);
+    padding: 3px 10px;
+    border-radius: var(--radius);
+  }
+
+  .project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #FF8A5C;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: opacity 0.15s;
+  }
+
+  .project-link:hover { opacity: 0.75; }
+
+  .project-link svg {
+    width: 14px; height: 14px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Metrics */
+  .metrics-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .metric-card {
+    background: rgba(255,255,255,0.06);
+    border: 0.5px solid rgba(255,255,255,0.10);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+  }
+
+  .metric-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+  }
+
+  .metric-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.02em;
+  }
+
+  .metric-value {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    color: #fff;
+  }
+
+  .metric-value.warm { color: #FF8A5C; }
+
+  .metric-bar-track {
+    height: 3px;
+    background: rgba(255,255,255,0.10);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .metric-bar-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: #FF8A5C;
+    transition: width 0.5s ease;
+  }
+
+  .metric-bar-fill.teal { background: #5DCAA5; }
+  .metric-bar-fill.blue { background: #85B7EB; }
+
+  /* Best model row */
+  .model-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 0.5px solid rgba(255,255,255,0.07);
+    font-size: 13px;
+  }
+
+  .model-row:last-child { border-bottom: none; }
+
+  .model-name { color: rgba(255,255,255,0.65); }
+
+  .model-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: #5DCAA5;
+    background: rgba(93,202,165,0.12);
+    padding: 2px 8px;
+    border-radius: var(--radius);
+  }
+
+  .model-badge.highlight {
+    color: #FF8A5C;
+    background: rgba(255,138,92,0.12);
+  }
+
+  /* ─── EDUCATION ───────────────────────────────── */
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .edu-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+    transition: border-color 0.15s;
+  }
+
+  .edu-card:hover { border-color: var(--border-strong); }
+
+  .edu-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--ink3);
+    letter-spacing: 0.04em;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  .edu-degree {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--ink);
+    margin-bottom: 4px;
+    line-height: 1.25;
+  }
+
+  .edu-school {
+    font-size: 13px;
+    color: var(--ink3);
+    margin-bottom: 0.75rem;
+  }
+
+  .edu-note {
+    font-size: 13px;
+    color: var(--ink2);
+    line-height: 1.55;
+  }
+
+  .edu-highlight {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent-teal);
+    background: var(--accent-teal-light);
+    padding: 3px 10px;
+    border-radius: var(--radius);
+    margin-top: 8px;
+  }
+
+  /* ─── SKILLS ──────────────────────────────────── */
+  .skills-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+
+  .skill-group-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink3);
+    margin-bottom: 1rem;
+  }
+
+  .skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 2rem;
+  }
+
+  .skill-pill {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 99px;
+    letter-spacing: 0.01em;
+    transition: border-color 0.15s, background 0.15s;
+  }
+
+  .skill-pill:hover {
+    border-color: var(--border-strong);
+    background: var(--surface2);
+  }
+
+  .skill-pill.featured {
+    color: var(--accent-warm);
+    background: var(--accent-warm-light);
+    border-color: transparent;
+  }
+
+  .cert-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .cert-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--ink2);
+    padding: 8px 0;
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .cert-item:last-child { border-bottom: none; }
+
+  .cert-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent-warm);
+    flex-shrink: 0;
+  }
+
+  /* ─── SPORT ───────────────────────────────────── */
+  .sport-banner {
+    background: var(--surface2);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem 3rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2rem;
+    align-items: center;
+    border: 0.5px solid var(--border);
+  }
+
+  .sport-text h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+
+  .sport-text p {
+    font-size: 14px;
+    color: var(--ink2);
+    max-width: 550px;
+    line-height: 1.65;
+  }
+
+  .sport-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .sport-badge-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sport-badge-icon svg {
+    width: 28px; height: 28px;
+    fill: var(--bg);
+  }
+
+  .sport-badge-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink3);
+    text-align: center;
+  }
+
+  /* ─── CONTACT ─────────────────────────────────── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .contact-heading {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 38px;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    color: var(--ink);
+    margin-bottom: 1rem;
+  }
+
+  .contact-heading em {
+    font-style: normal;
+    color: var(--accent-warm);
+  }
+
+  .contact-sub {
+    font-size: 15px;
+    color: var(--ink2);
+    line-height: 1.65;
+    margin-bottom: 2rem;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 500;
+    transition: border-color 0.15s, background 0.15s;
+  }
+
+  .contact-link:hover {
+    border-color: var(--border-strong);
+    background: var(--surface2);
+  }
+
+  .contact-link-icon {
+    width: 32px; height: 32px;
+    border-radius: var(--radius);
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .contact-link-icon svg {
+    width: 16px; height: 16px;
+    stroke: var(--ink2);
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .contact-link-text { flex: 1; }
+  .contact-link-sub {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--ink3);
+  }
+
+  .contact-arrow {
+    color: var(--ink3);
+    font-size: 18px;
+  }
+
+  /* Languages block */
+  .lang-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .lang-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .lang-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    width: 80px;
+    flex-shrink: 0;
+  }
+
+  .lang-bar-track {
+    flex: 1;
+    height: 3px;
+    background: var(--surface2);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .lang-bar-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: var(--ink);
+  }
+
+  .lang-level {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--ink3);
+    width: 120px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  /* ─── FOOTER ──────────────────────────────────── */
+  footer {
+    border-top: 0.5px solid var(--border);
+    padding: 2rem 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--ink3);
+    letter-spacing: 0.04em;
+  }
+
+  .footer-right {
+    font-size: 12px;
+    color: var(--ink3);
+  }
+
+  /* ─── SEPARATOR BAND ──────────────────────────── */
+  .band {
+    background: var(--surface2);
+    border-top: 0.5px solid var(--border);
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  /* ─── ANIMATIONS ──────────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up {
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .fade-up-1 { animation-delay: 0.05s; }
+  .fade-up-2 { animation-delay: 0.15s; }
+  .fade-up-3 { animation-delay: 0.25s; }
+  .fade-up-4 { animation-delay: 0.35s; }
+
+  /* ─── RESPONSIVE ──────────────────────────────── */
+  @media (max-width: 768px) {
+    nav { padding: 0 1.25rem; }
+    .nav-links { display: none; }
+
+    section { padding: 3rem 1.25rem; }
+    .hero { padding: 100px 1.25rem 3rem; grid-template-columns: 1fr; gap: 2.5rem; }
+    .hero h1 { font-size: 44px; }
+    .about-grid { grid-template-columns: 1fr; }
+    .exp-item { grid-template-columns: 1fr; gap: 1rem; }
+    .project-card { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .skills-layout { grid-template-columns: 1fr; }
+    .sport-banner { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">MGM</a>
+  <ul class="nav-links">
+    <li><a href="#sobre-mi">Sobre mí</a></li>
+    <li><a href="#experiencia">Experiencia</a></li>
+    <li><a href="#proyecto">Proyecto ML</a></li>
+    <li><a href="#educacion">Educación</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="mailto:mario.gutierrezmorano@usp.ceu.es" class="nav-cta">Contactar</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <span class="hero-tag fade-up fade-up-1">Disponible para prácticas · Madrid · Abierto a oportunidades internacionales</span>
+    <h1 class="fade-up fade-up-2">Mario<br>Gutiérrez<br><em>Morano</em></h1>
+    <p class="hero-subtitle fade-up fade-up-3">
+      Ingeniero Matemático con mención en IA. Construyo modelos que toman decisiones, datos que cuentan historias y sistemas que aprenden. Orientado a proyectos de impacto real en tecnología, consultoría e innovación.
+    </p>
+    <div class="hero-links fade-up fade-up-4">
+      <a href="mailto:mario.gutierrezmorano@usp.ceu.es" class="btn-primary">Enviar email</a>
+      <a href="https://www.linkedin.com/in/mario-gutiérrezmorano" target="_blank" class="btn-outline">LinkedIn →</a>
+    </div>
+  </div>
+
+  <div class="hero-card fade-up fade-up-3">
+    <div>
+      <div class="hero-card-label">Institución</div>
+      <div class="hero-card-value" style="font-size:20px;">CEU San Pablo</div>
+      <div class="hero-card-desc">Ing. Matemática · Mención IA · 2023–2027</div>
+    </div>
+    <div class="divider-line"></div>
+    <div class="stats-grid">
+      <div class="stat-cell">
+        <div class="hero-card-label">Mejor modelo</div>
+        <div class="hero-card-value warm">96.1%</div>
+        <div class="hero-card-desc">Precisión spam</div>
+      </div>
+      <div class="stat-cell">
+        <div class="hero-card-label">Dataset</div>
+        <div class="hero-card-value teal">4.601</div>
+        <div class="hero-card-desc">instancias · 57 features</div>
+      </div>
+      <div class="stat-cell">
+        <div class="hero-card-label">Experiencia</div>
+        <div class="hero-card-value" style="font-size:20px;">Ferrovial</div>
+        <div class="hero-card-desc">Grupo internacional</div>
+      </div>
+      <div class="stat-cell">
+        <div class="hero-card-label">Idiomas</div>
+        <div class="hero-card-value" style="font-size:20px;">ES · EN</div>
+        <div class="hero-card-desc">Nativo · Full Professional</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SOBRE MÍ -->
+<div class="band">
+<section id="sobre-mi">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Sobre mí</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        Soy estudiante de <strong>Ingeniería Matemática con mención en Inteligencia Artificial</strong> en CEU San Pablo, compaginando formación técnica avanzada con una mentalidad orientada al impacto real. Mi trayectoria combina el rigor analítico de las matemáticas con la aplicación práctica de modelos de ML, análisis de datos y desarrollo de agentes de IA — pero también con una visión estratégica sobre cómo la tecnología transforma organizaciones.
+      </p>
+      <p>
+        Durante mis prácticas en <strong>Budimex (Grupo Ferrovial) en Varsovia</strong>, trabajé en un entorno internacional real: diseñé bases de datos, construí dashboards en Power BI, apliqué regresión para optimización de precios inmobiliarios y desarrollé agentes de IA para automatización de procesos. Una experiencia que me dio perspectiva sobre cómo los datos y la tecnología impactan directamente en la toma de decisiones de negocio.
+      </p>
+      <p>
+        Paralelamente, llevo más de tres años como <strong>profesor particular de matemáticas</strong> universitarias — lo que me ha dado una capacidad de comunicación técnica y de traducir lo complejo al lenguaje del negocio que pocas personas de mi perfil tienen. Esencial tanto en consultoría como en innovación.
+      </p>
+      <p>
+        Fuera del entorno técnico, he compatibilizado todo esto con una carrera en el fútbol que incluyó <strong>cinco años en la cantera del Atlético de Madrid</strong>: disciplina, trabajo en equipo y gestión de la presión en situaciones de alta exigencia.
+      </p>
+    </div>
+    <div class="profile-facts">
+      <div class="fact-row">
+        <span class="fact-label">Ubicación</span>
+        <span class="fact-value">Madrid, España</span>
+      </div>
+      <div class="fact-row">
+        <span class="fact-label">Email</span>
+        <span class="fact-value" style="font-size:13px;">mario.gutierrezmorano@usp.ceu.es</span>
+      </div>
+      <div class="fact-row">
+        <span class="fact-label">Teléfono</span>
+        <span class="fact-value">+34 699 360 963</span>
+      </div>
+      <div class="fact-row">
+        <span class="fact-label">Disponibilidad</span>
+        <span class="fact-value">Prácticas / Media jornada</span>
+      </div>
+      <div class="fact-row">
+        <span class="fact-label">Intereses</span>
+        <span class="fact-value">IA · Data Science · Consultoría Tech · Innovación · Transformación Digital · Nuevas Tecnologías</span>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- EXPERIENCIA -->
+<section id="experiencia">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Experiencia</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="experience-list">
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-date">Jul 2025 – Ago 2025</span>
+        <span class="exp-company-badge">Budimex · Ferrovial</span>
+      </div>
+      <div>
+        <div class="exp-role">Data & AI Intern — IT Department</div>
+        <p class="exp-desc">
+          Prácticas internacionales en Varsovia dentro del departamento de IT de Budimex (filial del Grupo Ferrovial). Participé en un proyecto inmobiliario de gran escala realizando análisis de datos con Python, diseño de bases de datos en Excel para centralizar información de viviendas (características, estado de venta, precios) y desarrollo de dashboards interactivos en Power BI para reporting al Management Board.<br><br>
+          Apliqué técnicas estadísticas y <strong>modelos de regresión</strong> para analizar la relación entre precios, ventas y características de inmuebles, apoyando la toma de decisiones y el ajuste dinámico de precios. Además, desarrollé <strong>agentes de Inteligencia Artificial</strong> con Microsoft Copilot Studio para automatizar procesos operativos en equipos multidisciplinarios.
+        </p>
+        <div class="exp-tags">
+          <span class="tag">Python</span>
+          <span class="tag">Power BI</span>
+          <span class="tag">Excel</span>
+          <span class="tag">Regresión</span>
+          <span class="tag">Copilot Studio</span>
+          <span class="tag">SQL</span>
+          <span class="tag">Agentes IA</span>
+          <span class="tag">KPIs</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-date">Sep 2022 – Presente</span>
+        <span class="exp-company-badge">Autónomo</span>
+      </div>
+      <div>
+        <div class="exp-role">Profesor Particular de Matemáticas</div>
+        <p class="exp-desc">
+          Más de 3 años impartiendo clases particulares de matemáticas a estudiantes de Secundaria, Bachillerato y Universidad. Materias: Álgebra Lineal, Cálculo I y II, Probabilidad y Estadística. Adaptación de metodología a cada alumno, refuerzo de conceptos teóricos y prácticos, apoyo en resolución de ejercicios y preparación de exámenes. Esta experiencia ha desarrollado habilidades de comunicación técnica, pedagogía y pensamiento estructurado poco comunes en perfiles de datos.
+        </p>
+        <div class="exp-tags">
+          <span class="tag">Álgebra Lineal</span>
+          <span class="tag">Cálculo</span>
+          <span class="tag">Probabilidad</span>
+          <span class="tag">Estadística</span>
+          <span class="tag">Comunicación técnica</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-date">Ago 2025 – Presente</span>
+        <span class="exp-company-badge">CDA Navalcarnero</span>
+      </div>
+      <div>
+        <div class="exp-role">Jugador de Fútbol Competitivo</div>
+        <p class="exp-desc">
+          Trayectoria deportiva continuada en entornos de alto rendimiento, incluyendo 5 años en la cantera del Atlético de Madrid. Compatibilizando de forma constante deporte de alta exigencia con rendimiento académico sobresaliente. Esta experiencia ha forjado disciplina, gestión del tiempo, resiliencia bajo presión y trabajo en equipo —habilidades transferibles directamente al entorno laboral.
+        </p>
+        <div class="exp-tags">
+          <span class="tag">Atlético de Madrid (cantera)</span>
+          <span class="tag">Trabajo en equipo</span>
+          <span class="tag">Liderazgo</span>
+          <span class="tag">Disciplina</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROYECTO ML -->
+<div class="band">
+<section id="proyecto">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Proyecto destacado</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="project-card">
+    <div>
+      <div class="project-eyebrow">Machine Learning · Python · Scikit-learn</div>
+      <h3 class="project-title">Clasificador de <em>Spam</em><br>con ML</h3>
+      <p class="project-desc">
+        Proyecto completo de clasificación binaria para detección de correos spam sobre el dataset Spambase (UCI). Incluye análisis exploratorio, tratamiento de outliers, transformación logarítmica, estandarización Z-Score, selección de features por correlación de Pearson y pipeline alternativo con PCA (95% varianza). Se evaluaron 6 algoritmos distintos con validación cruzada estratificada.
+      </p>
+      <div class="project-tags">
+        <span class="project-tag">Logistic Regression</span>
+        <span class="project-tag">SVM</span>
+        <span class="project-tag">KNN</span>
+        <span class="project-tag">Decision Tree</span>
+        <span class="project-tag">Neural Network (MLP)</span>
+        <span class="project-tag">Naive Bayes</span>
+        <span class="project-tag">PCA</span>
+        <span class="project-tag">Cross-Validation</span>
+      </div>
+      <a href="https://github.com/MarioGuti24/Clasificador-de-SPAM-" target="_blank" class="project-link">
+        Ver repositorio en GitHub
+        <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+      </a>
+    </div>
+
+    <div class="metrics-grid">
+      <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:0.5rem;">Resultados — mejor configuración</div>
+
+      <div class="metric-card">
+        <div class="metric-top">
+          <span class="metric-label">Precisión (Logistic Reg. umbral 0.7)</span>
+          <span class="metric-value warm">96.1%</span>
+        </div>
+        <div class="metric-bar-track">
+          <div class="metric-bar-fill" style="width:96.1%"></div>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-top">
+          <span class="metric-label">Accuracy (SVM RBF)</span>
+          <span class="metric-value">93.4%</span>
+        </div>
+        <div class="metric-bar-track">
+          <div class="metric-bar-fill teal" style="width:93.4%"></div>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-top">
+          <span class="metric-label">F1-score (SVM Linear)</span>
+          <span class="metric-value">91.5%</span>
+        </div>
+        <div class="metric-bar-track">
+          <div class="metric-bar-fill blue" style="width:91.5%"></div>
+        </div>
+      </div>
+
+      <div style="background:rgba(255,255,255,0.04);border:0.5px solid rgba(255,255,255,0.08);border-radius:4px;padding:1rem 1.25rem;">
+        <div style="font-size:11px;color:rgba(255,255,255,0.4);margin-bottom:0.6rem;letter-spacing:0.04em;">Comparativa modelos</div>
+        <div class="model-row">
+          <span class="model-name">Logistic Regression (0.7)</span>
+          <span class="model-badge highlight">Prec 96.1%</span>
+        </div>
+        <div class="model-row">
+          <span class="model-name">SVM RBF</span>
+          <span class="model-badge">Acc 93.4%</span>
+        </div>
+        <div class="model-row">
+          <span class="model-name">SVM Linear</span>
+          <span class="model-badge">F1 91.5%</span>
+        </div>
+        <div class="model-row">
+          <span class="model-name">Neural Network (base)</span>
+          <span class="model-badge">Acc 93.0%</span>
+        </div>
+        <div class="model-row">
+          <span class="model-name">Naive Bayes</span>
+          <span class="model-badge">Acc 90.4%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- EDUCACIÓN -->
+<section id="educacion">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Educación</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="edu-grid">
+
+    <div class="edu-card">
+      <span class="edu-period">2023 – 2027 (en curso)</span>
+      <div class="edu-degree">Ingeniería Matemática — Mención IA</div>
+      <div class="edu-school">CEU San Pablo · Madrid</div>
+      <p class="edu-note">Formación en modelización matemática, análisis de datos, estadística, aprendizaje automático y aplicaciones de inteligencia artificial. Desarrollo de capacidad analítica para aplicar matemáticas complejas a problemas reales.</p>
+      <span class="edu-highlight">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        En curso · 3º año
+      </span>
+    </div>
+
+    <div class="edu-card">
+      <span class="edu-period">2021 – 2023</span>
+      <div class="edu-degree">Bachillerato Científico</div>
+      <div class="edu-school">IES Joaquín Rodrigo · Madrid</div>
+      <p class="edu-note">Bachillerato científico en instituto público de Madrid. Alta dedicación compatibilizada con deporte de alto rendimiento.</p>
+      <span class="edu-highlight">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        Media 9.125
+      </span>
+    </div>
+
+    <div class="edu-card">
+      <span class="edu-period">2019 – 2021</span>
+      <div class="edu-degree">Secondary Diploma (ESO)</div>
+      <div class="edu-school">The British School of Warsaw · Nord Anglia Education</div>
+      <p class="edu-note">Educación secundaria en entorno internacional en Polonia. Inmersión total en inglés, contexto multicultural y fuerte capacidad de adaptación. Base para el desarrollo del perfil internacional.</p>
+      <span class="edu-highlight">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        Media 9.25 · Cambridge IGCSE
+      </span>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<div class="band">
+<section id="skills">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2 class="section-title">Skills & Certificaciones</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="skills-layout">
+    <div>
+      <div class="skill-group-title">Tecnologías principales</div>
+      <div class="skill-list">
+        <span class="skill-pill featured">Python</span>
+        <span class="skill-pill featured">Power BI</span>
+        <span class="skill-pill featured">Scikit-learn</span>
+        <span class="skill-pill featured">Copilot Studio</span>
+        <span class="skill-pill">SQL</span>
+        <span class="skill-pill">Excel avanzado</span>
+        <span class="skill-pill">Julia</span>
+        <span class="skill-pill">Pandas</span>
+        <span class="skill-pill">NumPy</span>
+        <span class="skill-pill">Seaborn</span>
+        <span class="skill-pill">Matplotlib</span>
+      </div>
+
+      <div class="skill-group-title">Machine Learning</div>
+      <div class="skill-list">
+        <span class="skill-pill">Regresión logística</span>
+        <span class="skill-pill">SVM</span>
+        <span class="skill-pill">KNN</span>
+        <span class="skill-pill">Árboles de decisión</span>
+        <span class="skill-pill">Redes neuronales</span>
+        <span class="skill-pill">Naive Bayes</span>
+        <span class="skill-pill">PCA</span>
+        <span class="skill-pill">Cross-validation</span>
+        <span class="skill-pill">Feature selection</span>
+      </div>
+
+      <div class="skill-group-title">Áreas de conocimiento</div>
+      <div class="skill-list">
+        <span class="skill-pill">Estadística avanzada</span>
+        <span class="skill-pill">Álgebra Lineal</span>
+        <span class="skill-pill">Cálculo</span>
+        <span class="skill-pill">Probabilidad</span>
+        <span class="skill-pill">Optimización</span>
+        <span class="skill-pill">Visualización de datos</span>
+        <span class="skill-pill">Modelización matemática</span>
+      </div>
+
+      <div class="skill-group-title">Consultoría · Innovación · Tech</div>
+      <div class="skill-list">
+        <span class="skill-pill featured">Transformación digital</span>
+        <span class="skill-pill featured">Agentes IA</span>
+        <span class="skill-pill">Análisis de negocio</span>
+        <span class="skill-pill">KPIs & Reporting</span>
+        <span class="skill-pill">Automatización de procesos</span>
+        <span class="skill-pill">Estrategia tecnológica</span>
+        <span class="skill-pill">Power BI dashboards</span>
+        <span class="skill-pill">Comunicación técnica</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="skill-group-title">Certificaciones</div>
+      <div class="cert-list">
+        <div class="cert-item">
+          <div class="cert-dot"></div>
+          Mejora la productividad con IA — Microsoft Copilot
+        </div>
+        <div class="cert-item">
+          <div class="cert-dot"></div>
+          Data Analytics for Machine Learning
+        </div>
+        <div class="cert-item">
+          <div class="cert-dot"></div>
+          Cambridge International Secondary Education (IGCSE)
+        </div>
+        <div class="cert-item">
+          <div class="cert-dot"></div>
+          Google: IA práctica para Marketing
+        </div>
+        <div class="cert-item">
+          <div class="cert-dot"></div>
+          Data Classification and Summarization
+        </div>
+      </div>
+
+      <div style="margin-top:2.5rem;">
+        <div class="skill-group-title">Idiomas</div>
+        <div class="lang-grid">
+          <div class="lang-row">
+            <span class="lang-name">Español</span>
+            <div class="lang-bar-track"><div class="lang-bar-fill" style="width:100%"></div></div>
+            <span class="lang-level">Nativo</span>
+          </div>
+          <div class="lang-row">
+            <span class="lang-name">Inglés</span>
+            <div class="lang-bar-track"><div class="lang-bar-fill" style="width:90%"></div></div>
+            <span class="lang-level">Full Professional</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- DEPORTE -->
+<section>
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <h2 class="section-title">Perfil humano</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="sport-banner">
+    <div class="sport-text">
+      <h3>Cinco años en la cantera del Atlético de Madrid</h3>
+      <p>
+        Compatibilizar fútbol de alto nivel con una media académica superior a 9 no es casualidad — es gestión del tiempo, disciplina y mentalidad de crecimiento. Esta trayectoria deportiva refleja los mismos valores que llevo al trabajo: constancia en el entrenamiento (aprendizaje continuo), capacidad de operar bajo presión, adaptabilidad en contextos de cambio rápido y construcción de equipo hacia un objetivo común.
+      </p>
+    </div>
+    <div class="sport-badge">
+      <div class="sport-badge-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
+      </div>
+      <div class="sport-badge-label">Alto<br>rendimiento</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<div class="band">
+<section id="contacto">
+  <div class="section-header">
+    <span class="section-num">07</span>
+    <h2 class="section-title">Contacto</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="contact-grid">
+    <div>
+      <h2 class="contact-heading">¿Hablamos<br>sobre <em>tu proyecto</em>?</h2>
+      <p class="contact-sub">
+        Estoy buscando oportunidades de prácticas o colaboración en proyectos de <strong>Data Science, Machine Learning, IA, consultoría tecnológica, innovación y transformación digital</strong>. Si tienes un reto interesante —sea de datos, de estrategia tech o de nuevas tecnologías— me encantaría escucharte.
+      </p>
+    </div>
+
+    <div class="contact-links">
+      <a href="mailto:mario.gutierrezmorano@usp.ceu.es" class="contact-link">
+        <div class="contact-link-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div class="contact-link-text">
+          mario.gutierrezmorano@usp.ceu.es
+          <div class="contact-link-sub">Email principal</div>
+        </div>
+        <span class="contact-arrow">→</span>
+      </a>
+
+      <a href="mailto:gutierrezmoranomario055@gmail.com" class="contact-link">
+        <div class="contact-link-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div class="contact-link-text">
+          gutierrezmoranomario055@gmail.com
+          <div class="contact-link-sub">Email personal</div>
+        </div>
+        <span class="contact-arrow">→</span>
+      </a>
+
+      <a href="https://www.linkedin.com/in/mario-gutiérrezmorano" target="_blank" class="contact-link">
+        <div class="contact-link-icon">
+          <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </div>
+        <div class="contact-link-text">
+          linkedin.com/in/mario-gutiérrezmorano
+          <div class="contact-link-sub">LinkedIn</div>
+        </div>
+        <span class="contact-arrow">→</span>
+      </a>
+
+      <a href="tel:+34699360963" class="contact-link">
+        <div class="contact-link-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.39 2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.61a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <div class="contact-link-text">
+          +34 699 360 963
+          <div class="contact-link-sub">Teléfono / WhatsApp</div>
+        </div>
+        <span class="contact-arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-copy">© 2025 Mario Gutiérrez Morano</span>
+  <span class="footer-right">Madrid, España · Abierto a oportunidades en tecnología, consultoría e innovación</span>
+</footer>
+
+</body>
+</html>

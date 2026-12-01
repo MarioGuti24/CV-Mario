@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mario Gutiérrez Morano — Math Engineer & AI</title>
+<title>Mario Gutiérrez Morano — AI Engineer & Mathematics</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
@@ -16,12 +16,10 @@
     --ink2: #4A4840;
     --ink3: #8A8680;
     --accent: #1A1916;
-    --accent-warm: #C8481A;
-    --accent-warm-light: #F7EBE4;
-    --accent-teal: #0F6E56;
-    --accent-teal-light: #E1F5EE;
     --accent-blue: #185FA5;
     --accent-blue-light: #E6F1FB;
+    --accent-warm: #C8481A;
+    --accent-warm-light: #F7EBE4;
     --border: rgba(26,25,22,0.10);
     --border-strong: rgba(26,25,22,0.20);
     --radius: 4px;
@@ -29,7 +27,6 @@
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
   html { scroll-behavior: smooth; }
 
   body {
@@ -41,7 +38,40 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  /* ─── NAV ─────────────────────────────────────── */
+  /* ─── LANG TOGGLE ──────────────────────────── */
+  .lang-toggle {
+    position: fixed;
+    top: 16px; right: 16px;
+    z-index: 200;
+    display: flex;
+    gap: 8px;
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 4px;
+  }
+
+  .lang-btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink3);
+    background: transparent;
+    border: none;
+    padding: 6px 12px;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.15s;
+  }
+
+  .lang-btn.active {
+    color: var(--ink);
+    background: var(--surface2);
+  }
+
+  /* ─── NAV ─────────────────────────────────── */
   nav {
     position: fixed;
     top: 0; left: 0; right: 0;
@@ -96,7 +126,7 @@
 
   .nav-cta:hover { opacity: 0.8; }
 
-  /* ─── HERO ────────────────────────────────────── */
+  /* ─── HERO ────────────────────────────────── */
   .hero {
     padding: 140px 3rem 80px;
     max-width: 1100px;
@@ -113,8 +143,8 @@
     font-size: 11px;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--accent-warm);
-    border: 0.5px solid var(--accent-warm);
+    color: var(--accent-blue);
+    border: 0.5px solid var(--accent-blue);
     padding: 4px 12px;
     border-radius: var(--radius);
     margin-bottom: 1.5rem;
@@ -132,7 +162,7 @@
 
   .hero h1 em {
     font-style: normal;
-    color: var(--accent-warm);
+    color: var(--accent-blue);
   }
 
   .hero-subtitle {
@@ -178,7 +208,6 @@
 
   .btn-outline:hover { background: var(--surface); }
 
-  /* Hero right — stats card */
   .hero-card {
     background: var(--surface);
     border: 0.5px solid var(--border);
@@ -205,8 +234,7 @@
     color: var(--ink);
   }
 
-  .hero-card-value.warm { color: var(--accent-warm); }
-  .hero-card-value.teal { color: var(--accent-teal); }
+  .hero-card-value.blue { color: var(--accent-blue); }
 
   .hero-card-desc {
     font-size: 12px;
@@ -230,7 +258,7 @@
     background: var(--border);
   }
 
-  /* ─── SECTION BASE ────────────────────────────── */
+  /* ─── SECTION BASE ────────────────────────── */
   section {
     max-width: 1100px;
     margin: 0 auto;
@@ -265,7 +293,7 @@
     background: var(--border);
   }
 
-  /* ─── ABOUT ───────────────────────────────────── */
+  /* ─── ABOUT ───────────────────────────────── */
   .about-grid {
     display: grid;
     grid-template-columns: 3fr 2fr;
@@ -316,7 +344,7 @@
     color: var(--ink);
   }
 
-  /* ─── EXPERIENCE ──────────────────────────────── */
+  /* ─── EXPERIENCE ──────────────────────────── */
   .experience-list {
     display: flex;
     flex-direction: column;
@@ -355,11 +383,16 @@
     display: inline-block;
     font-size: 11px;
     font-weight: 500;
-    color: var(--accent-warm);
-    background: var(--accent-warm-light);
+    color: var(--accent-blue);
+    background: var(--accent-blue-light);
     padding: 3px 10px;
     border-radius: var(--radius);
     letter-spacing: 0.02em;
+  }
+
+  .exp-company-badge.ferrovial {
+    color: var(--accent-warm);
+    background: var(--accent-warm-light);
   }
 
   .exp-role {
@@ -395,16 +428,21 @@
     letter-spacing: 0.02em;
   }
 
-  /* ─── PROJECT ─────────────────────────────────── */
+  /* ─── PROJECTS ────────────────────────────── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
   .project-card {
     background: var(--ink);
     color: var(--surface);
     border-radius: var(--radius-lg);
-    padding: 3rem;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
-    align-items: start;
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
   }
 
   .project-eyebrow {
@@ -419,11 +457,11 @@
   .project-title {
     font-family: 'Syne', sans-serif;
     font-weight: 800;
-    font-size: 28px;
+    font-size: 24px;
     line-height: 1.1;
     letter-spacing: -0.01em;
     color: #fff;
-    margin-bottom: 1rem;
+    margin-bottom: 0.75rem;
   }
 
   .project-title em {
@@ -432,9 +470,9 @@
   }
 
   .project-desc {
-    font-size: 14px;
+    font-size: 13px;
     color: rgba(255,255,255,0.65);
-    line-height: 1.7;
+    line-height: 1.65;
     margin-bottom: 1.5rem;
   }
 
@@ -447,7 +485,7 @@
 
   .project-tag {
     font-family: 'DM Mono', monospace;
-    font-size: 11px;
+    font-size: 10px;
     color: rgba(255,255,255,0.55);
     background: rgba(255,255,255,0.08);
     border: 0.5px solid rgba(255,255,255,0.12);
@@ -478,88 +516,32 @@
     stroke-linejoin: round;
   }
 
-  /* Metrics */
-  .metrics-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-  }
-
   .metric-card {
     background: rgba(255,255,255,0.06);
     border: 0.5px solid rgba(255,255,255,0.10);
     border-radius: var(--radius);
-    padding: 1.25rem 1.5rem;
-  }
-
-  .metric-top {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
+    padding: 1rem 1.25rem;
     margin-bottom: 0.75rem;
   }
 
   .metric-label {
-    font-size: 12px;
-    color: rgba(255,255,255,0.5);
+    font-size: 11px;
+    color: rgba(255,255,255,0.45);
     letter-spacing: 0.02em;
+    display: block;
+    margin-bottom: 0.5rem;
   }
 
   .metric-value {
     font-family: 'Syne', sans-serif;
     font-weight: 700;
-    font-size: 22px;
+    font-size: 20px;
     color: #fff;
   }
 
   .metric-value.warm { color: #FF8A5C; }
 
-  .metric-bar-track {
-    height: 3px;
-    background: rgba(255,255,255,0.10);
-    border-radius: 99px;
-    overflow: hidden;
-  }
-
-  .metric-bar-fill {
-    height: 100%;
-    border-radius: 99px;
-    background: #FF8A5C;
-    transition: width 0.5s ease;
-  }
-
-  .metric-bar-fill.teal { background: #5DCAA5; }
-  .metric-bar-fill.blue { background: #85B7EB; }
-
-  /* Best model row */
-  .model-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 8px 0;
-    border-bottom: 0.5px solid rgba(255,255,255,0.07);
-    font-size: 13px;
-  }
-
-  .model-row:last-child { border-bottom: none; }
-
-  .model-name { color: rgba(255,255,255,0.65); }
-
-  .model-badge {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    color: #5DCAA5;
-    background: rgba(93,202,165,0.12);
-    padding: 2px 8px;
-    border-radius: var(--radius);
-  }
-
-  .model-badge.highlight {
-    color: #FF8A5C;
-    background: rgba(255,138,92,0.12);
-  }
-
-  /* ─── EDUCATION ───────────────────────────────── */
+  /* ─── EDUCATION ───────────────────────────── */
   .edu-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -612,14 +594,14 @@
     gap: 5px;
     font-size: 12px;
     font-weight: 500;
-    color: var(--accent-teal);
-    background: var(--accent-teal-light);
+    color: var(--accent-blue);
+    background: var(--accent-blue-light);
     padding: 3px 10px;
     border-radius: var(--radius);
     margin-top: 8px;
   }
 
-  /* ─── SKILLS ──────────────────────────────────── */
+  /* ─── SKILLS ──────────────────────────────── */
   .skills-layout {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -660,8 +642,8 @@
   }
 
   .skill-pill.featured {
-    color: var(--accent-warm);
-    background: var(--accent-warm-light);
+    color: var(--accent-blue);
+    background: var(--accent-blue-light);
     border-color: transparent;
   }
 
@@ -686,11 +668,55 @@
   .cert-dot {
     width: 6px; height: 6px;
     border-radius: 50%;
-    background: var(--accent-warm);
+    background: var(--accent-blue);
     flex-shrink: 0;
   }
 
-  /* ─── SPORT ───────────────────────────────────── */
+  .lang-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .lang-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .lang-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    width: 80px;
+    flex-shrink: 0;
+  }
+
+  .lang-bar-track {
+    flex: 1;
+    height: 3px;
+    background: var(--surface2);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .lang-bar-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: var(--ink);
+  }
+
+  .lang-level {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--ink3);
+    width: 120px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  /* ─── SPORT ───────────────────────────────── */
   .sport-banner {
     background: var(--surface2);
     border-radius: var(--radius-lg);
@@ -732,11 +758,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-  }
-
-  .sport-badge-icon svg {
-    width: 28px; height: 28px;
-    fill: var(--bg);
+    font-size: 32px;
   }
 
   .sport-badge-label {
@@ -748,7 +770,7 @@
     text-align: center;
   }
 
-  /* ─── CONTACT ─────────────────────────────────── */
+  /* ─── CONTACT ─────────────────────────────── */
   .contact-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -768,7 +790,7 @@
 
   .contact-heading em {
     font-style: normal;
-    color: var(--accent-warm);
+    color: var(--accent-blue);
   }
 
   .contact-sub {
@@ -835,51 +857,7 @@
     font-size: 18px;
   }
 
-  /* Languages block */
-  .lang-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-  }
-
-  .lang-row {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-
-  .lang-name {
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--ink);
-    width: 80px;
-    flex-shrink: 0;
-  }
-
-  .lang-bar-track {
-    flex: 1;
-    height: 3px;
-    background: var(--surface2);
-    border-radius: 99px;
-    overflow: hidden;
-  }
-
-  .lang-bar-fill {
-    height: 100%;
-    border-radius: 99px;
-    background: var(--ink);
-  }
-
-  .lang-level {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    color: var(--ink3);
-    width: 120px;
-    text-align: right;
-    flex-shrink: 0;
-  }
-
-  /* ─── FOOTER ──────────────────────────────────── */
+  /* ─── FOOTER ──────────────────────────────── */
   footer {
     border-top: 0.5px solid var(--border);
     padding: 2rem 3rem;
@@ -902,39 +880,26 @@
     color: var(--ink3);
   }
 
-  /* ─── SEPARATOR BAND ──────────────────────────── */
+  /* ─── BAND ────────────────────────────────── */
   .band {
     background: var(--surface2);
     border-top: 0.5px solid var(--border);
     border-bottom: 0.5px solid var(--border);
   }
 
-  /* ─── ANIMATIONS ──────────────────────────────── */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
+  /* ─── LANG VISIBILITY ──────────────────────── */
+  [data-lang="en"] { display: none; }
 
-  .fade-up {
-    animation: fadeUp 0.6s ease both;
-  }
-
-  .fade-up-1 { animation-delay: 0.05s; }
-  .fade-up-2 { animation-delay: 0.15s; }
-  .fade-up-3 { animation-delay: 0.25s; }
-  .fade-up-4 { animation-delay: 0.35s; }
-
-  /* ─── RESPONSIVE ──────────────────────────────── */
+  /* ─── RESPONSIVE ──────────────────────────── */
   @media (max-width: 768px) {
     nav { padding: 0 1.25rem; }
     .nav-links { display: none; }
-
     section { padding: 3rem 1.25rem; }
     .hero { padding: 100px 1.25rem 3rem; grid-template-columns: 1fr; gap: 2.5rem; }
     .hero h1 { font-size: 44px; }
     .about-grid { grid-template-columns: 1fr; }
     .exp-item { grid-template-columns: 1fr; gap: 1rem; }
-    .project-card { grid-template-columns: 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
     .contact-grid { grid-template-columns: 1fr; }
     .skills-layout { grid-template-columns: 1fr; }
     .sport-banner { grid-template-columns: 1fr; }
@@ -944,16 +909,22 @@
 </head>
 <body>
 
+<!-- LANG TOGGLE -->
+<div class="lang-toggle" id="langToggle">
+  <button class="lang-btn active" data-lang="es">ES</button>
+  <button class="lang-btn" data-lang="en">EN</button>
+</div>
+
 <!-- NAV -->
 <nav>
   <a href="#" class="nav-brand">MGM</a>
   <ul class="nav-links">
-    <li><a href="#sobre-mi">Sobre mí</a></li>
-    <li><a href="#experiencia">Experiencia</a></li>
-    <li><a href="#proyecto">Proyecto ML</a></li>
-    <li><a href="#educacion">Educación</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#contacto">Contacto</a></li>
+    <li><a href="#sobre-mi" data-lang="es">Sobre mí</a><a href="#sobre-mi" data-lang="en">About</a></li>
+    <li><a href="#experiencia" data-lang="es">Experiencia</a><a href="#experiencia" data-lang="en">Experience</a></li>
+    <li><a href="#proyectos" data-lang="es">Proyectos</a><a href="#proyectos" data-lang="en">Projects</a></li>
+    <li><a href="#educacion" data-lang="es">Educación</a><a href="#educacion" data-lang="en">Education</a></li>
+    <li><a href="#skills" data-lang="es">Skills</a></li>
+    <li><a href="#contacto" data-lang="es">Contacto</a><a href="#contacto" data-lang="en">Contact</a></li>
   </ul>
   <a href="mailto:mario.gutierrezmorano@usp.ceu.es" class="nav-cta">Contactar</a>
 </nav>
@@ -961,44 +932,57 @@
 <!-- HERO -->
 <div class="hero">
   <div>
-    <span class="hero-tag fade-up fade-up-1">Disponible para prácticas · Madrid · Abierto a oportunidades internacionales</span>
-    <h1 class="fade-up fade-up-2">Mario<br>Gutiérrez<br><em>Morano</em></h1>
-    <p class="hero-subtitle fade-up fade-up-3">
-      Ingeniero Matemático con mención en IA. Construyo modelos que toman decisiones, datos que cuentan historias y sistemas que aprenden. Orientado a proyectos de impacto real en tecnología, consultoría e innovación.
+    <span class="hero-tag" data-lang="es">Disponible para prácticas · Madrid</span>
+    <span class="hero-tag" data-lang="en" style="display:none;">Available · Madrid</span>
+    <h1>Mario<br>Gutiérrez<br><em>Morano</em></h1>
+    <p class="hero-subtitle" data-lang="es"></p>
+    <p class="hero-subtitle" data-lang="en" style="display:none;">
+      Mathematical Engineering student (4th year) specialising in AI. I build intelligent agents, optimise data systems and apply ML to real problems. Currently at GMV with Kubernetes, Argo and LLMs.
     </p>
-    <div class="hero-links fade-up fade-up-4">
-      <a href="mailto:mario.gutierrezmorano@usp.ceu.es" class="btn-primary">Enviar email</a>
-      <a href="https://www.linkedin.com/in/mario-gutiérrezmorano" target="_blank" class="btn-outline">LinkedIn →</a>
+    <div class="hero-links">
+      <a href="mailto:mario.gutierrezmorano@usp.ceu.es" class="btn-primary" data-lang="es">Enviar email</a>
+      <a href="mailto:mario.gutierrezmorano@usp.ceu.es" class="btn-primary" data-lang="en" style="display:none;">Send email</a>
+      <a href="https://www.linkedin.com/in/mario-gutiérrezmorano" target="_blank" class="btn-outline" data-lang="es">LinkedIn →</a>
+      <a href="https://www.linkedin.com/in/mario-gutiérrezmorano" target="_blank" class="btn-outline" data-lang="en" style="display:none;">LinkedIn →</a>
     </div>
   </div>
 
-  <div class="hero-card fade-up fade-up-3">
+  <div class="hero-card">
     <div>
-      <div class="hero-card-label">Institución</div>
+      <div class="hero-card-label" data-lang="es">Institución</div>
+      <div class="hero-card-label" data-lang="en" style="display:none;">Institution</div>
       <div class="hero-card-value" style="font-size:20px;">CEU San Pablo</div>
-      <div class="hero-card-desc">Ing. Matemática · Mención IA · 2023–2027</div>
+      <div class="hero-card-desc" data-lang="es">Ing. Matemática · Mención IA · 2023–2027</div>
+      <div class="hero-card-desc" data-lang="en" style="display:none;">Math Eng. · AI · 2023–2027</div>
     </div>
     <div class="divider-line"></div>
     <div class="stats-grid">
       <div class="stat-cell">
-        <div class="hero-card-label">Mejor modelo</div>
-        <div class="hero-card-value warm">96.1%</div>
-        <div class="hero-card-desc">Precisión spam</div>
+        <div class="hero-card-label" data-lang="es">Experiencia actual</div>
+        <div class="hero-card-label" data-lang="en" style="display:none;">Current role</div>
+        <div class="hero-card-value blue">GMV</div>
+        <div class="hero-card-desc" data-lang="es">AI & Integration Intern</div>
+        <div class="hero-card-desc" data-lang="en" style="display:none;">AI & Integration Intern</div>
       </div>
       <div class="stat-cell">
-        <div class="hero-card-label">Dataset</div>
-        <div class="hero-card-value teal">4.601</div>
-        <div class="hero-card-desc">instancias · 57 features</div>
+        <div class="hero-card-label" data-lang="es">Stack tech</div>
+        <div class="hero-card-label" data-lang="en" style="display:none;">Tech stack</div>
+        <div class="hero-card-value blue" style="font-size:18px;">Python</div>
+        <div class="hero-card-desc" data-lang="es">+ 15 tecnologías</div>
+        <div class="hero-card-desc" data-lang="en" style="display:none;">+ 15 technologies</div>
       </div>
       <div class="stat-cell">
-        <div class="hero-card-label">Experiencia</div>
-        <div class="hero-card-value" style="font-size:20px;">Ferrovial</div>
-        <div class="hero-card-desc">Grupo internacional</div>
+        <div class="hero-card-label" data-lang="es">ML Project</div>
+        <div class="hero-card-value blue">96.1%</div>
+        <div class="hero-card-desc" data-lang="es">Precisión (Spam)</div>
+        <div class="hero-card-desc" data-lang="en" style="display:none;">Precision (Spam)</div>
       </div>
       <div class="stat-cell">
-        <div class="hero-card-label">Idiomas</div>
+        <div class="hero-card-label" data-lang="es">Idiomas</div>
+        <div class="hero-card-label" data-lang="en" style="display:none;">Languages</div>
         <div class="hero-card-value" style="font-size:20px;">ES · EN</div>
-        <div class="hero-card-desc">Nativo · Full Professional</div>
+        <div class="hero-card-desc" data-lang="es">Nativo · Full Prof.</div>
+        <div class="hero-card-desc" data-lang="en" style="display:none;">Native · Full Prof.</div>
       </div>
     </div>
   </div>
@@ -1009,44 +993,62 @@
 <section id="sobre-mi">
   <div class="section-header">
     <span class="section-num">01</span>
-    <h2 class="section-title">Sobre mí</h2>
+    <h2 class="section-title" data-lang="es">Sobre mí</h2>
+    <h2 class="section-title" data-lang="en" style="display:none;">About me</h2>
     <div class="section-line"></div>
   </div>
   <div class="about-grid">
-    <div class="about-text">
+    <div class="about-text" data-lang="es">
       <p>
-        Soy estudiante de <strong>Ingeniería Matemática con mención en Inteligencia Artificial</strong> en CEU San Pablo, compaginando formación técnica avanzada con una mentalidad orientada al impacto real. Mi trayectoria combina el rigor analítico de las matemáticas con la aplicación práctica de modelos de ML, análisis de datos y desarrollo de agentes de IA — pero también con una visión estratégica sobre cómo la tecnología transforma organizaciones.
+        Soy estudiante de <strong>4º año de Ingeniería Matemática con mención en Inteligencia Artificial</strong> en CEU San Pablo, Madrid. Mi trayectoria combina rigor matemático con aplicación práctica de ML, análisis de datos y desarrollo de agentes de IA en entornos profesionales reales.
       </p>
       <p>
-        Durante mis prácticas en <strong>Budimex (Grupo Ferrovial) en Varsovia</strong>, trabajé en un entorno internacional real: diseñé bases de datos, construí dashboards en Power BI, apliqué regresión para optimización de precios inmobiliarios y desarrollé agentes de IA para automatización de procesos. Una experiencia que me dio perspectiva sobre cómo los datos y la tecnología impactan directamente en la toma de decisiones de negocio.
+        En verano 2025, trabajé como <strong>Data & AI Intern en Budimex–Ferrovial (Varsovia)</strong>, donde diseñé bases de datos centralizadas, construí dashboards en Power BI, apliqué modelos de regresión para optimización de precios inmobiliarios y desarrollé arquitecturas multi-agente de IA mediante Copilot Studio que mejoraron la eficiencia operativa.
       </p>
       <p>
-        Paralelamente, llevo más de tres años como <strong>profesor particular de matemáticas</strong> universitarias — lo que me ha dado una capacidad de comunicación técnica y de traducir lo complejo al lenguaje del negocio que pocas personas de mi perfil tienen. Esencial tanto en consultoría como en innovación.
+        Desde 2022, trabajo como <strong>profesor particular de matemáticas</strong> (Álgebra Lineal, Cálculo, Probabilidad, Estadística), lo que me ha dado capacidad excepcional de comunicación técnica. Llevo desde los 4 años jugando al fútbol, incluyendo <strong>una etapa prolongada en la cantera del Atlético de Madrid (5 años)</strong>.
+      </p>
+    </div>
+    <div class="about-text" data-lang="en" style="display:none;">
+      <p>
+        I'm a <strong>4th-year Mathematical Engineering student specialising in AI</strong> at CEU San Pablo, Madrid. My background combines mathematical rigour with hands-on ML, data analytics and AI agent development in real professional environments.
       </p>
       <p>
-        Fuera del entorno técnico, he compatibilizado todo esto con una carrera en el fútbol que incluyó <strong>cinco años en la cantera del Atlético de Madrid</strong>: disciplina, trabajo en equipo y gestión de la presión en situaciones de alta exigencia.
+        I currently work as an <strong>AI & Integration Engineer Intern at GMV (Tres Cantos)</strong>, where I design and integrate intelligent agents on Kubernetes, Argo CD and Argo Workflows-based platforms. I collaborate with multidisciplinary AI and Cybersecurity teams, working with RAG, LLMs, CI/CD and DevSecOps practices. I'm gaining experience in Rust for scheduler and worker development.
+      </p>
+      <p>
+        In summer 2025, I worked as a <strong>Data & AI Intern at Budimex–Ferrovial (Warsaw)</strong>, designing centralised databases, building Power BI dashboards, applying regression models for real estate price optimisation, and developing multi-agent AI architectures that improved operational efficiency across departments.
+      </p>
+      <p>
+        Since 2022, I've worked as a <strong>private mathematics tutor</strong> (Linear Algebra, Calculus, Probability, Statistics), which has given me exceptional technical communication skills. I also have <strong>5 years of competitive football experience</strong>, including Atlético de Madrid's youth academy.
       </p>
     </div>
     <div class="profile-facts">
       <div class="fact-row">
-        <span class="fact-label">Ubicación</span>
+        <span class="fact-label" data-lang="es">Ubicación</span>
+        <span class="fact-label" data-lang="en" style="display:none;">Location</span>
         <span class="fact-value">Madrid, España</span>
       </div>
       <div class="fact-row">
-        <span class="fact-label">Email</span>
+        <span class="fact-label" data-lang="es">Email</span>
         <span class="fact-value" style="font-size:13px;">mario.gutierrezmorano@usp.ceu.es</span>
       </div>
       <div class="fact-row">
-        <span class="fact-label">Teléfono</span>
+        <span class="fact-label" data-lang="es">Teléfono</span>
+        <span class="fact-label" data-lang="en" style="display:none;">Phone</span>
         <span class="fact-value">+34 699 360 963</span>
       </div>
       <div class="fact-row">
-        <span class="fact-label">Disponibilidad</span>
-        <span class="fact-value">Prácticas / Media jornada</span>
+        <span class="fact-label" data-lang="es">Disponibilidad</span>
+        <span class="fact-label" data-lang="en" style="display:none;">Availability</span>
+        <span class="fact-value" data-lang="es">Prácticas a tiempo completo</span>
+        <span class="fact-value" data-lang="en" style="display:none;">Full-time internships</span>
       </div>
       <div class="fact-row">
-        <span class="fact-label">Intereses</span>
-        <span class="fact-value">IA · Data Science · Consultoría Tech · Innovación · Transformación Digital · Nuevas Tecnologías</span>
+        <span class="fact-label" data-lang="es">Intereses</span>
+        <span class="fact-label" data-lang="en" style="display:none;">Interests</span>
+        <span class="fact-value" data-lang="es">IA · LLMs · ML · Data Science</span>
+        <span class="fact-value" data-lang="en" style="display:none;">AI · LLMs · ML · Data Science</span>
       </div>
     </div>
   </div>
@@ -1057,44 +1059,87 @@
 <section id="experiencia">
   <div class="section-header">
     <span class="section-num">02</span>
-    <h2 class="section-title">Experiencia</h2>
+    <h2 class="section-title" data-lang="es">Experiencia</h2>
+    <h2 class="section-title" data-lang="en" style="display:none;">Experience</h2>
     <div class="section-line"></div>
   </div>
   <div class="experience-list">
 
     <div class="exp-item">
       <div class="exp-meta">
-        <span class="exp-date">Jul 2025 – Ago 2025</span>
-        <span class="exp-company-badge">Budimex · Ferrovial</span>
+        <span class="exp-date" data-lang="es">Jul 2026 – Presente</span>
+        <span class="exp-date" data-lang="en" style="display:none;">Jul 2026 – Present</span>
+        <span class="exp-company-badge">GMV</span>
       </div>
       <div>
-        <div class="exp-role">Data & AI Intern — IT Department</div>
-        <p class="exp-desc">
-          Prácticas internacionales en Varsovia dentro del departamento de IT de Budimex (filial del Grupo Ferrovial). Participé en un proyecto inmobiliario de gran escala realizando análisis de datos con Python, diseño de bases de datos en Excel para centralizar información de viviendas (características, estado de venta, precios) y desarrollo de dashboards interactivos en Power BI para reporting al Management Board.<br><br>
-          Apliqué técnicas estadísticas y <strong>modelos de regresión</strong> para analizar la relación entre precios, ventas y características de inmuebles, apoyando la toma de decisiones y el ajuste dinámico de precios. Además, desarrollé <strong>agentes de Inteligencia Artificial</strong> con Microsoft Copilot Studio para automatizar procesos operativos en equipos multidisciplinarios.
+        <div class="exp-role" data-lang="es">Software & AI Integration Engineer Intern</div>
+        <div class="exp-role" data-lang="en" style="display:none;">Software & AI Integration Engineer Intern</div>
+        <p class="exp-desc" data-lang="es">
+          Desarrollo backend de funcionalidades para una plataforma de operaciones satelitales, trabajando con servicios y APIs REST. Responsable de la integración de funcionalidades de IA mediante APIs REST y endpoints externos, conectándolas con el backend y el frontend de la aplicación. Trabajo con distintos entornos y despliegues mediante imágenes Docker en una infraestructura basada en Kubernetes, Argo CD y Argo Workflows; gestión de control de versiones con Git/GitLab y prácticas CI/CD, DevSecOps y CDP. Seguimiento e integración del flujo de datos desde su ingesta en S3 hasta su visualización en el frontend en producción. Colaboración continua con equipos multidisciplinares de IA y Ciberseguridad, trabajando con schedulers y workers en Rust para la orquestación de tareas.
+        </p>
+        <p class="exp-desc" data-lang="en" style="display:none;">
+          Internship at Tres Cantos in the AI Integration department. Responsible for designing and integrating intelligent agents into a CDP platform built on Kubernetes, Argo CD and Argo Workflows. Implemented RAG (Retrieval-Augmented Generation) and integrated LLMs into the application architecture. Collaborating with multidisciplinary AI and Cybersecurity teams. Developed schedulers and workers in Rust for task orchestration. Hands-on experience with CI/CD pipelines, DevSecOps and security fundamentals on complex platforms.
         </p>
         <div class="exp-tags">
           <span class="tag">Python</span>
-          <span class="tag">Power BI</span>
-          <span class="tag">Excel</span>
-          <span class="tag">Regresión</span>
-          <span class="tag">Copilot Studio</span>
-          <span class="tag">SQL</span>
-          <span class="tag">Agentes IA</span>
-          <span class="tag">KPIs</span>
+          <span class="tag">Docker</span>
+          <span class="tag">Kubernetes</span>
+          <span class="tag">Argo CD</span>
+          <span class="tag">Argo Workflows</span>
+          <span class="tag">REST API</span>
+          <span class="tag">S3</span>
+          <span class="tag">Backend Development</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">Rust</span>
+          <span class="tag">Git/GitLab</span>
+          <span class="tag">CI/CD</span>
+          <span class="tag">DevSecOps</span>
+          <span class="tag">CDP</span>
         </div>
       </div>
     </div>
 
     <div class="exp-item">
       <div class="exp-meta">
-        <span class="exp-date">Sep 2022 – Presente</span>
-        <span class="exp-company-badge">Autónomo</span>
+        <span class="exp-date" data-lang="es">Jul 2025 – Ago 2025</span>
+        <span class="exp-date" data-lang="en" style="display:none;">Jul 2025 – Aug 2025</span>
+        <span class="exp-company-badge ferrovial">Budimex · Ferrovial</span>
       </div>
       <div>
-        <div class="exp-role">Profesor Particular de Matemáticas</div>
-        <p class="exp-desc">
-          Más de 3 años impartiendo clases particulares de matemáticas a estudiantes de Secundaria, Bachillerato y Universidad. Materias: Álgebra Lineal, Cálculo I y II, Probabilidad y Estadística. Adaptación de metodología a cada alumno, refuerzo de conceptos teóricos y prácticos, apoyo en resolución de ejercicios y preparación de exámenes. Esta experiencia ha desarrollado habilidades de comunicación técnica, pedagogía y pensamiento estructurado poco comunes en perfiles de datos.
+        <div class="exp-role" data-lang="es">Data & AI Intern — IT Department</div>
+        <div class="exp-role" data-lang="en" style="display:none;">Data & AI Intern — IT Department</div>
+        <p class="exp-desc" data-lang="es">
+          Prácticas internacionales en Varsovia. Participé en un proyecto inmobiliario de gran escala diseñando bases de datos centralizadas para +200 viviendas. Desarrollé dashboards interactivos en Power BI para reporting al Management Board. Apliqué modelos de regresión para analizar precios y características inmobiliarias. Creé macros en Excel que redujeron el tiempo de registro de ventas en ~80%. Participé en desarrollo de arquitectura multi-agente de IA para automatización de procesos operativos.
+        </p>
+        <p class="exp-desc" data-lang="en" style="display:none;">
+          International internship in Warsaw. Contributed to a large-scale real estate project designing centralised databases for +200 properties. Developed interactive Power BI dashboards for Management Board reporting. Applied regression models to analyse property prices and features. Created Excel macros that reduced sales registration time by ~80%. Participated in developing a multi-agent AI architecture for operational process automation.
+        </p>
+        <div class="exp-tags">
+          <span class="tag">Python</span>
+          <span class="tag">Power BI</span>
+          <span class="tag">SQL</span>
+          <span class="tag">Excel</span>
+          <span class="tag">Regresión</span>
+          <span class="tag">Copilot Studio</span>
+          <span class="tag">Agentes IA</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-date" data-lang="es">Sep 2022 – Presente</span>
+        <span class="exp-date" data-lang="en" style="display:none;">Sep 2022 – Present</span>
+        <span class="exp-company-badge" style="background:#E6F1FB;color:#185FA5;">Autónomo</span>
+      </div>
+      <div>
+        <div class="exp-role" data-lang="es">Profesor Particular de Matemáticas</div>
+        <div class="exp-role" data-lang="en" style="display:none;">Mathematics Tutor</div>
+        <p class="exp-desc" data-lang="es">
+          Más de 4 años impartiendo clases particulares de matemáticas a estudiantes de Secundaria, Bachillerato y Universidad. Álgebra Lineal, Cálculo I–III, Probabilidad, Estadística. Adaptación metodológica a cada alumno, refuerzo conceptual y apoyo en exámenes. Esta experiencia ha desarrollado habilidades de comunicación técnica y pedagogía estructurada.
+        </p>
+        <p class="exp-desc" data-lang="en" style="display:none;">
+          Over 4 years of private mathematics tutoring for secondary, high school and university students. Linear Algebra, Calculus I–III, Probability, Statistics. Tailored teaching methods, reinforcement of concepts and exam support. This experience has developed strong technical communication and structured pedagogical skills.
         </p>
         <div class="exp-tags">
           <span class="tag">Álgebra Lineal</span>
@@ -1106,117 +1151,113 @@
       </div>
     </div>
 
-    <div class="exp-item">
-      <div class="exp-meta">
-        <span class="exp-date">Ago 2025 – Presente</span>
-        <span class="exp-company-badge">CDA Navalcarnero</span>
-      </div>
-      <div>
-        <div class="exp-role">Jugador de Fútbol Competitivo</div>
-        <p class="exp-desc">
-          Trayectoria deportiva continuada en entornos de alto rendimiento, incluyendo 5 años en la cantera del Atlético de Madrid. Compatibilizando de forma constante deporte de alta exigencia con rendimiento académico sobresaliente. Esta experiencia ha forjado disciplina, gestión del tiempo, resiliencia bajo presión y trabajo en equipo —habilidades transferibles directamente al entorno laboral.
-        </p>
-        <div class="exp-tags">
-          <span class="tag">Atlético de Madrid (cantera)</span>
-          <span class="tag">Trabajo en equipo</span>
-          <span class="tag">Liderazgo</span>
-          <span class="tag">Disciplina</span>
-        </div>
-      </div>
-    </div>
-
   </div>
 </section>
 
-<!-- PROYECTO ML -->
+<!-- PROYECTOS -->
 <div class="band">
-<section id="proyecto">
+<section id="proyectos">
   <div class="section-header">
     <span class="section-num">03</span>
-    <h2 class="section-title">Proyecto destacado</h2>
+    <h2 class="section-title" data-lang="es">Proyectos destacados</h2>
+    <h2 class="section-title" data-lang="en" style="display:none;">Featured Projects</h2>
     <div class="section-line"></div>
   </div>
 
-  <div class="project-card">
-    <div>
-      <div class="project-eyebrow">Machine Learning · Python · Scikit-learn</div>
-      <h3 class="project-title">Clasificador de <em>Spam</em><br>con ML</h3>
-      <p class="project-desc">
-        Proyecto completo de clasificación binaria para detección de correos spam sobre el dataset Spambase (UCI). Incluye análisis exploratorio, tratamiento de outliers, transformación logarítmica, estandarización Z-Score, selección de features por correlación de Pearson y pipeline alternativo con PCA (95% varianza). Se evaluaron 6 algoritmos distintos con validación cruzada estratificada.
-      </p>
-      <div class="project-tags">
-        <span class="project-tag">Logistic Regression</span>
-        <span class="project-tag">SVM</span>
-        <span class="project-tag">KNN</span>
-        <span class="project-tag">Decision Tree</span>
-        <span class="project-tag">Neural Network (MLP)</span>
-        <span class="project-tag">Naive Bayes</span>
-        <span class="project-tag">PCA</span>
-        <span class="project-tag">Cross-Validation</span>
+  <div class="projects-grid">
+
+    <!-- SPAM CLASSIFIER -->
+    <div class="project-card">
+      <div>
+        <div class="project-eyebrow" data-lang="es">Machine Learning · Python · Scikit-learn</div>
+        <div class="project-eyebrow" data-lang="en" style="display:none;">Machine Learning · Python · Scikit-learn</div>
+        <h3 class="project-title" data-lang="es">Clasificador de <em>Spam</em></h3>
+        <h3 class="project-title" data-lang="en" style="display:none;"><em>Spam</em> Classifier</h3>
+        <p class="project-desc" data-lang="es">
+          Clasificación binaria de emails (dataset Spambase, 4.601 instancias). Incluye EDA, tratamiento de outliers, selección de features por correlación de Pearson, transformación logarítmica y pipeline con PCA. Evaluación de 6 algoritmos con validación cruzada estratificada.
+        </p>
+        <p class="project-desc" data-lang="en" style="display:none;">
+          Binary email classification (Spambase dataset, 4,601 instances). Includes EDA, outlier treatment, Pearson correlation feature selection, log transformation and PCA pipeline. Evaluation of 6 algorithms with stratified cross-validation.
+        </p>
+        <div class="project-tags">
+          <span class="project-tag">Logistic Regression</span>
+          <span class="project-tag">SVM</span>
+          <span class="project-tag">KNN</span>
+          <span class="project-tag">Decision Tree</span>
+          <span class="project-tag">Neural Network</span>
+          <span class="project-tag">PCA</span>
+        </div>
+        <a href="https://github.com/MarioGuti24/Clasificador-de-SPAM-" target="_blank" class="project-link" data-lang="es">
+          Ver en GitHub
+          <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+        </a>
+        <a href="https://github.com/MarioGuti24/Clasificador-de-SPAM-" target="_blank" class="project-link" data-lang="en" style="display:none;">
+          View on GitHub
+          <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+        </a>
       </div>
-      <a href="https://github.com/MarioGuti24/Clasificador-de-SPAM-" target="_blank" class="project-link">
-        Ver repositorio en GitHub
-        <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
-      </a>
-    </div>
-
-    <div class="metrics-grid">
-      <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:0.5rem;">Resultados — mejor configuración</div>
-
-      <div class="metric-card">
-        <div class="metric-top">
-          <span class="metric-label">Precisión (Logistic Reg. umbral 0.7)</span>
+      <div>
+        <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:1rem;" data-lang="es">Mejores resultados</div>
+        <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:1rem;" data-lang="en" style="display:none;">Best results</div>
+        <div class="metric-card">
+          <span class="metric-label" data-lang="es">Precisión (Regr. Logística)</span>
+          <span class="metric-label" data-lang="en" style="display:none;">Precision (Log. Reg.)</span>
           <span class="metric-value warm">96.1%</span>
         </div>
-        <div class="metric-bar-track">
-          <div class="metric-bar-fill" style="width:96.1%"></div>
-        </div>
-      </div>
-
-      <div class="metric-card">
-        <div class="metric-top">
-          <span class="metric-label">Accuracy (SVM RBF)</span>
+        <div class="metric-card">
+          <span class="metric-label" data-lang="es">Accuracy (SVM RBF)</span>
           <span class="metric-value">93.4%</span>
         </div>
-        <div class="metric-bar-track">
-          <div class="metric-bar-fill teal" style="width:93.4%"></div>
-        </div>
-      </div>
-
-      <div class="metric-card">
-        <div class="metric-top">
-          <span class="metric-label">F1-score (SVM Linear)</span>
+        <div class="metric-card">
+          <span class="metric-label" data-lang="es">F1-score (SVM Linear)</span>
           <span class="metric-value">91.5%</span>
-        </div>
-        <div class="metric-bar-track">
-          <div class="metric-bar-fill blue" style="width:91.5%"></div>
-        </div>
-      </div>
-
-      <div style="background:rgba(255,255,255,0.04);border:0.5px solid rgba(255,255,255,0.08);border-radius:4px;padding:1rem 1.25rem;">
-        <div style="font-size:11px;color:rgba(255,255,255,0.4);margin-bottom:0.6rem;letter-spacing:0.04em;">Comparativa modelos</div>
-        <div class="model-row">
-          <span class="model-name">Logistic Regression (0.7)</span>
-          <span class="model-badge highlight">Prec 96.1%</span>
-        </div>
-        <div class="model-row">
-          <span class="model-name">SVM RBF</span>
-          <span class="model-badge">Acc 93.4%</span>
-        </div>
-        <div class="model-row">
-          <span class="model-name">SVM Linear</span>
-          <span class="model-badge">F1 91.5%</span>
-        </div>
-        <div class="model-row">
-          <span class="model-name">Neural Network (base)</span>
-          <span class="model-badge">Acc 93.0%</span>
-        </div>
-        <div class="model-row">
-          <span class="model-name">Naive Bayes</span>
-          <span class="model-badge">Acc 90.4%</span>
         </div>
       </div>
     </div>
+
+    <!-- BARBER WEB -->
+    <div class="project-card">
+      <div>
+        <div class="project-eyebrow" data-lang="es">Desarrollo Web · HTML/CSS/JS · Full Stack</div>
+        <div class="project-eyebrow" data-lang="en" style="display:none;">Web Development · HTML/CSS/JS · Full Stack</div>
+        <h3 class="project-title" data-lang="es">ILoBo <em>Barber</em></h3>
+        <h3 class="project-title" data-lang="en" style="display:none;">ILoBo <em>Barber</em></h3>
+        <p class="project-desc" data-lang="es">
+          Sitio web profesional para barbería con diseño moderno y atractivo. Portfolio de servicios, galería de trabajos, información de contacto y mapa de ubicación. Responsive design, animaciones suaves y experiencia de usuario optimizada. Publicado en ilobobarber.com.
+        </p>
+        <p class="project-desc" data-lang="en" style="display:none;">
+          Professional website for a barbershop with modern and attractive design. Service portfolio, work gallery, contact information and location map. Responsive design, smooth animations and optimized user experience. Published at ilobobarber.com.
+        </p>
+        <div class="project-tags">
+          <span class="project-tag">HTML5</span>
+          <span class="project-tag">CSS3</span>
+          <span class="project-tag">JavaScript</span>
+          <span class="project-tag">Responsive</span>
+          <span class="project-tag">UI/UX</span>
+          <span class="project-tag">Animations</span>
+        </div>
+        <a href="https://ilobobarber.com" target="_blank" class="project-link" data-lang="es">
+          Visitar sitio
+          <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+        </a>
+        <a href="https://ilobobarber.com" target="_blank" class="project-link" data-lang="en" style="display:none;">
+          Visit site
+          <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+        </a>
+      </div>
+      <div style="color:rgba(255,255,255,0.65);">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:1rem;" data-lang="es">Características</div>
+        <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:1rem;" data-lang="en" style="display:none;">Features</div>
+        <ul style="list-style:none;padding:0;gap:0.75rem;display:flex;flex-direction:column;">
+          <li style="font-size:13px;">✓ <span data-lang="es">Galería multimedia</span><span data-lang="en" style="display:none;">Multimedia gallery</span></li>
+          <li style="font-size:13px;">✓ <span data-lang="es">Información contacto</span><span data-lang="en" style="display:none;">Contact info</span></li>
+          <li style="font-size:13px;">✓ <span data-lang="es">Mapa integrado</span><span data-lang="en" style="display:none;">Integrated map</span></li>
+          <li style="font-size:13px;">✓ <span data-lang="es">Diseño moderno</span><span data-lang="en" style="display:none;">Modern design</span></li>
+          <li style="font-size:13px;">✓ <span data-lang="es">Totalmente responsive</span><span data-lang="en" style="display:none;">Fully responsive</span></li>
+        </ul>
+      </div>
+    </div>
+
   </div>
 </section>
 </div>
@@ -1225,41 +1266,61 @@
 <section id="educacion">
   <div class="section-header">
     <span class="section-num">04</span>
-    <h2 class="section-title">Educación</h2>
+    <h2 class="section-title" data-lang="es">Educación</h2>
+    <h2 class="section-title" data-lang="en" style="display:none;">Education</h2>
     <div class="section-line"></div>
   </div>
   <div class="edu-grid">
 
     <div class="edu-card">
-      <span class="edu-period">2023 – 2027 (en curso)</span>
-      <div class="edu-degree">Ingeniería Matemática — Mención IA</div>
+      <span class="edu-period" data-lang="es">2023 – 2027 (en curso)</span>
+      <span class="edu-period" data-lang="en" style="display:none;">2023 – 2027 (ongoing)</span>
+      <div class="edu-degree" data-lang="es">Ingeniería Matemática — Mención IA</div>
+      <div class="edu-degree" data-lang="en" style="display:none;">Mathematical Engineering — AI Specialisation</div>
       <div class="edu-school">CEU San Pablo · Madrid</div>
-      <p class="edu-note">Formación en modelización matemática, análisis de datos, estadística, aprendizaje automático y aplicaciones de inteligencia artificial. Desarrollo de capacidad analítica para aplicar matemáticas complejas a problemas reales.</p>
-      <span class="edu-highlight">
+      <p class="edu-note" data-lang="es">Formación en modelización matemática, análisis de datos, estadística, aprendizaje automático e IA. Desarrollo de capacidad analítica para problemas reales.</p>
+      <p class="edu-note" data-lang="en" style="display:none;">Training in mathematical modelling, data analytics, statistics, machine learning and AI. Development of analytical skills for real-world problems.</p>
+      <span class="edu-highlight" data-lang="es">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-        En curso · 3º año
+        4º año · En curso
+      </span>
+      <span class="edu-highlight" data-lang="en" style="display:none;">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        4th year · Ongoing
       </span>
     </div>
 
     <div class="edu-card">
-      <span class="edu-period">2021 – 2023</span>
-      <div class="edu-degree">Bachillerato Científico</div>
+      <span class="edu-period" data-lang="es">2021 – 2023</span>
+      <span class="edu-period" data-lang="en" style="display:none;">2021 – 2023</span>
+      <div class="edu-degree" data-lang="es">Bachillerato Científico</div>
+      <div class="edu-degree" data-lang="en" style="display:none;">Scientific Baccalaureate</div>
       <div class="edu-school">IES Joaquín Rodrigo · Madrid</div>
-      <p class="edu-note">Bachillerato científico en instituto público de Madrid. Alta dedicación compatibilizada con deporte de alto rendimiento.</p>
-      <span class="edu-highlight">
+      <span class="edu-highlight" data-lang="es">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
         Media 9.125
       </span>
+      <span class="edu-highlight" data-lang="en" style="display:none;">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        GPA 9.125
+      </span>
     </div>
 
     <div class="edu-card">
-      <span class="edu-period">2019 – 2021</span>
-      <div class="edu-degree">Secondary Diploma (ESO)</div>
-      <div class="edu-school">The British School of Warsaw · Nord Anglia Education</div>
-      <p class="edu-note">Educación secundaria en entorno internacional en Polonia. Inmersión total en inglés, contexto multicultural y fuerte capacidad de adaptación. Base para el desarrollo del perfil internacional.</p>
-      <span class="edu-highlight">
+      <span class="edu-period" data-lang="es">2019 – 2021</span>
+      <span class="edu-period" data-lang="en" style="display:none;">2019 – 2021</span>
+      <div class="edu-degree" data-lang="es">Secondary Diploma (ESO)</div>
+      <div class="edu-degree" data-lang="en" style="display:none;">Secondary Education (ESO)</div>
+      <div class="edu-school">The British School of Warsaw · Nord Anglia</div>
+      <p class="edu-note" data-lang="es">Educación secundaria en entorno internacional. Inmersión total en inglés, contexto multicultural.</p>
+      <p class="edu-note" data-lang="en" style="display:none;">Secondary education in international environment. Full English immersion, multicultural context.</p>
+      <span class="edu-highlight" data-lang="es">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
         Media 9.25 · Cambridge IGCSE
+      </span>
+      <span class="edu-highlight" data-lang="en" style="display:none;">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        GPA 9.25 · Cambridge IGCSE
       </span>
     </div>
 
@@ -1271,29 +1332,35 @@
 <section id="skills">
   <div class="section-header">
     <span class="section-num">05</span>
-    <h2 class="section-title">Skills & Certificaciones</h2>
+    <h2 class="section-title" data-lang="es">Skills & Certificaciones</h2>
+    <h2 class="section-title" data-lang="en" style="display:none;">Skills & Certifications</h2>
     <div class="section-line"></div>
   </div>
 
   <div class="skills-layout">
     <div>
-      <div class="skill-group-title">Tecnologías principales</div>
+      <div class="skill-group-title" data-lang="es">Tecnologías principales</div>
+      <div class="skill-group-title" data-lang="en" style="display:none;">Main technologies</div>
       <div class="skill-list">
         <span class="skill-pill featured">Python</span>
+        <span class="skill-pill featured">Kubernetes</span>
+        <span class="skill-pill featured">Argo CD</span>
         <span class="skill-pill featured">Power BI</span>
-        <span class="skill-pill featured">Scikit-learn</span>
-        <span class="skill-pill featured">Copilot Studio</span>
+        <span class="skill-pill featured">Rust</span>
         <span class="skill-pill">SQL</span>
+        <span class="skill-pill">Git/GitHub</span>
         <span class="skill-pill">Excel avanzado</span>
         <span class="skill-pill">Julia</span>
-        <span class="skill-pill">Pandas</span>
-        <span class="skill-pill">NumPy</span>
-        <span class="skill-pill">Seaborn</span>
-        <span class="skill-pill">Matplotlib</span>
+        <span class="skill-pill">Pandas · NumPy</span>
+        <span class="skill-pill">Scikit-learn</span>
+        <span class="skill-pill">Docker</span>
       </div>
 
-      <div class="skill-group-title">Machine Learning</div>
+      <div class="skill-group-title" data-lang="es">Machine Learning & IA</div>
+      <div class="skill-group-title" data-lang="en" style="display:none;">Machine Learning & AI</div>
       <div class="skill-list">
+        <span class="skill-pill">RAG</span>
+        <span class="skill-pill">LLMs</span>
         <span class="skill-pill">Regresión logística</span>
         <span class="skill-pill">SVM</span>
         <span class="skill-pill">KNN</span>
@@ -1301,71 +1368,79 @@
         <span class="skill-pill">Redes neuronales</span>
         <span class="skill-pill">Naive Bayes</span>
         <span class="skill-pill">PCA</span>
-        <span class="skill-pill">Cross-validation</span>
         <span class="skill-pill">Feature selection</span>
+        <span class="skill-pill">Cross-validation</span>
       </div>
 
-      <div class="skill-group-title">Áreas de conocimiento</div>
+      <div class="skill-group-title" data-lang="es">Áreas de conocimiento</div>
+      <div class="skill-group-title" data-lang="en" style="display:none;">Knowledge areas</div>
       <div class="skill-list">
         <span class="skill-pill">Estadística avanzada</span>
         <span class="skill-pill">Álgebra Lineal</span>
         <span class="skill-pill">Cálculo</span>
         <span class="skill-pill">Probabilidad</span>
         <span class="skill-pill">Optimización</span>
-        <span class="skill-pill">Visualización de datos</span>
         <span class="skill-pill">Modelización matemática</span>
-      </div>
-
-      <div class="skill-group-title">Consultoría · Innovación · Tech</div>
-      <div class="skill-list">
-        <span class="skill-pill featured">Transformación digital</span>
-        <span class="skill-pill featured">Agentes IA</span>
-        <span class="skill-pill">Análisis de negocio</span>
-        <span class="skill-pill">KPIs & Reporting</span>
-        <span class="skill-pill">Automatización de procesos</span>
-        <span class="skill-pill">Estrategia tecnológica</span>
-        <span class="skill-pill">Power BI dashboards</span>
-        <span class="skill-pill">Comunicación técnica</span>
+        <span class="skill-pill">DevOps</span>
+        <span class="skill-pill">CI/CD</span>
       </div>
     </div>
 
     <div>
-      <div class="skill-group-title">Certificaciones</div>
+      <div class="skill-group-title" data-lang="es">Certificaciones</div>
+      <div class="skill-group-title" data-lang="en" style="display:none;">Certifications</div>
       <div class="cert-list">
         <div class="cert-item">
           <div class="cert-dot"></div>
-          Mejora la productividad con IA — Microsoft Copilot
+          <span data-lang="es">Mejora la productividad con IA — Microsoft Copilot</span>
+          <span data-lang="en" style="display:none;">AI Productivity — Microsoft Copilot</span>
         </div>
         <div class="cert-item">
           <div class="cert-dot"></div>
-          Data Analytics for Machine Learning
+          <span data-lang="es">Data Analytics for Machine Learning</span>
         </div>
         <div class="cert-item">
           <div class="cert-dot"></div>
-          Cambridge International Secondary Education (IGCSE)
+          <span data-lang="es">Construyendo agentes inteligentes para entornos reales</span>
+          <span data-lang="en" style="display:none;">Building intelligent agents for real environments</span>
         </div>
         <div class="cert-item">
           <div class="cert-dot"></div>
-          Google: IA práctica para Marketing
+          <span data-lang="es">Cambridge International Secondary Education (IGCSE)</span>
         </div>
         <div class="cert-item">
           <div class="cert-dot"></div>
-          Data Classification and Summarization
+          <span data-lang="es">Google: IA práctica para Marketing</span>
+          <span data-lang="en" style="display:none;">Google: Practical AI for Marketing</span>
+        </div>
+        <div class="cert-item">
+          <div class="cert-dot"></div>
+          <span data-lang="es">Orquestación Batch con Airflow</span>
+          <span data-lang="en" style="display:none;">Batch Orchestration with Airflow</span>
+        </div>
+        <div class="cert-item">
+          <div class="cert-dot"></div>
+          <span data-lang="es">III Hackathon URJC</span>
         </div>
       </div>
 
       <div style="margin-top:2.5rem;">
-        <div class="skill-group-title">Idiomas</div>
+        <div class="skill-group-title" data-lang="es">Idiomas</div>
+        <div class="skill-group-title" data-lang="en" style="display:none;">Languages</div>
         <div class="lang-grid">
           <div class="lang-row">
-            <span class="lang-name">Español</span>
+            <span class="lang-name" data-lang="es">Español</span>
+            <span class="lang-name" data-lang="en" style="display:none;">Spanish</span>
             <div class="lang-bar-track"><div class="lang-bar-fill" style="width:100%"></div></div>
-            <span class="lang-level">Nativo</span>
+            <span class="lang-level" data-lang="es">Nativo</span>
+            <span class="lang-level" data-lang="en" style="display:none;">Native</span>
           </div>
           <div class="lang-row">
-            <span class="lang-name">Inglés</span>
-            <div class="lang-bar-track"><div class="lang-bar-fill" style="width:90%"></div></div>
-            <span class="lang-level">Full Professional</span>
+            <span class="lang-name" data-lang="es">Inglés</span>
+            <span class="lang-name" data-lang="en" style="display:none;">English</span>
+            <div class="lang-bar-track"><div class="lang-bar-fill" style="width:95%"></div></div>
+            <span class="lang-level" data-lang="es">Full Professional</span>
+            <span class="lang-level" data-lang="en" style="display:none;">Full Professional</span>
           </div>
         </div>
       </div>
@@ -1378,21 +1453,27 @@
 <section>
   <div class="section-header">
     <span class="section-num">06</span>
-    <h2 class="section-title">Perfil humano</h2>
+    <h2 class="section-title" data-lang="es">Perfil humano</h2>
+    <h2 class="section-title" data-lang="en" style="display:none;">Profile</h2>
     <div class="section-line"></div>
   </div>
   <div class="sport-banner">
     <div class="sport-text">
-      <h3>Cinco años en la cantera del Atlético de Madrid</h3>
-      <p>
-        Compatibilizar fútbol de alto nivel con una media académica superior a 9 no es casualidad — es gestión del tiempo, disciplina y mentalidad de crecimiento. Esta trayectoria deportiva refleja los mismos valores que llevo al trabajo: constancia en el entrenamiento (aprendizaje continuo), capacidad de operar bajo presión, adaptabilidad en contextos de cambio rápido y construcción de equipo hacia un objetivo común.
+      <h3 data-lang="es">5 años en la cantera del Atlético de Madrid</h3>
+      <h3 data-lang="en" style="display:none;">5 years in Atlético de Madrid's youth academy</h3>
+      <p data-lang="es">
+        Compatibilizar fútbol de alto nivel con estudios de ingeniería refleja disciplina y gestión del tiempo excepcionales. Esta trayectoria deportiva demuestra valores que llevo al trabajo: constancia en entrenamiento (aprendizaje continuo), operación bajo presión, adaptabilidad en contextos de cambio rápido y construcción de equipo hacia objetivos comunes.
+      </p>
+      <p data-lang="en" style="display:none;">
+        Balancing high-level football with engineering studies reflects exceptional discipline and time management. This sports background demonstrates values I bring to work: consistency in training (continuous learning), operating under pressure, adaptability in fast-changing contexts and building teams towards common goals.
       </p>
     </div>
     <div class="sport-badge">
       <div class="sport-badge-icon">
-        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
+        ⚽
       </div>
-      <div class="sport-badge-label">Alto<br>rendimiento</div>
+      <div class="sport-badge-label" data-lang="es">Alto<br>rendimiento</div>
+      <div class="sport-badge-label" data-lang="en" style="display:none;">High<br>performance</div>
     </div>
   </div>
 </section>
@@ -1402,15 +1483,20 @@
 <section id="contacto">
   <div class="section-header">
     <span class="section-num">07</span>
-    <h2 class="section-title">Contacto</h2>
+    <h2 class="section-title" data-lang="es">Contacto</h2>
+    <h2 class="section-title" data-lang="en" style="display:none;">Contact</h2>
     <div class="section-line"></div>
   </div>
 
   <div class="contact-grid">
     <div>
-      <h2 class="contact-heading">¿Hablamos<br>sobre <em>tu proyecto</em>?</h2>
-      <p class="contact-sub">
-        Estoy buscando oportunidades de prácticas o colaboración en proyectos de <strong>Data Science, Machine Learning, IA, consultoría tecnológica, innovación y transformación digital</strong>. Si tienes un reto interesante —sea de datos, de estrategia tech o de nuevas tecnologías— me encantaría escucharte.
+      <h2 class="contact-heading" data-lang="es">¿Hablamos sobre <em>tu proyecto</em>?</h2>
+      <h2 class="contact-heading" data-lang="en" style="display:none;">Let's talk about <em>your project</em></h2>
+      <p class="contact-sub" data-lang="es">
+        Estoy buscando oportunidades de prácticas a tiempo completo o colaboración en proyectos de IA, ML y Data Science. Si tienes un desafío interesante, me encantaría escucharte.
+      </p>
+      <p class="contact-sub" data-lang="en" style="display:none;">
+        I'm looking for full-time internship opportunities or collaboration in AI, ML and Data Science projects. If you have an interesting challenge, I'd love to hear from you.
       </p>
     </div>
 
@@ -1421,7 +1507,8 @@
         </div>
         <div class="contact-link-text">
           mario.gutierrezmorano@usp.ceu.es
-          <div class="contact-link-sub">Email principal</div>
+          <div class="contact-link-sub" data-lang="es">Email principal</div>
+          <div class="contact-link-sub" data-lang="en" style="display:none;">Main email</div>
         </div>
         <span class="contact-arrow">→</span>
       </a>
@@ -1432,7 +1519,8 @@
         </div>
         <div class="contact-link-text">
           gutierrezmoranomario055@gmail.com
-          <div class="contact-link-sub">Email personal</div>
+          <div class="contact-link-sub" data-lang="es">Email personal</div>
+          <div class="contact-link-sub" data-lang="en" style="display:none;">Personal email</div>
         </div>
         <span class="contact-arrow">→</span>
       </a>
@@ -1454,7 +1542,7 @@
         </div>
         <div class="contact-link-text">
           +34 699 360 963
-          <div class="contact-link-sub">Teléfono / WhatsApp</div>
+          <div class="contact-link-sub">WhatsApp / Teléfono</div>
         </div>
         <span class="contact-arrow">→</span>
       </a>
@@ -1465,9 +1553,47 @@
 
 <!-- FOOTER -->
 <footer>
-  <span class="footer-copy">© 2025 Mario Gutiérrez Morano</span>
-  <span class="footer-right">Madrid, España · Abierto a oportunidades en tecnología, consultoría e innovación</span>
+  <span class="footer-copy" data-lang="es">© 2026 Mario Gutiérrez Morano</span>
+  <span class="footer-copy" data-lang="en" style="display:none;">© 2026 Mario Gutiérrez Morano</span>
+  <span class="footer-right" data-lang="es">Madrid, España · Disponible</span>
+  <span class="footer-right" data-lang="en" style="display:none;">Madrid, Spain · Available</span>
 </footer>
+
+<script>
+  // Language toggle
+  const langToggle = document.getElementById('langToggle');
+  const buttons = langToggle.querySelectorAll('.lang-btn');
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const lang = btn.getAttribute('data-lang');
+
+      // Update active button
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      // Toggle content visibility
+      const allElements = document.querySelectorAll('[data-lang]');
+      allElements.forEach(el => {
+        if (el.getAttribute('data-lang') === lang) {
+          el.style.display = '';
+        } else {
+          el.style.display = 'none';
+        }
+      });
+
+      // Store preference
+      localStorage.setItem('lang', lang);
+    });
+  });
+
+  // Load saved language preference
+  const savedLang = localStorage.getItem('lang') || 'es';
+  const activeBtn = document.querySelector(`.lang-btn[data-lang="${savedLang}"]`);
+  if (activeBtn) {
+    activeBtn.click();
+  }
+</script>
 
 </body>
 </html>
